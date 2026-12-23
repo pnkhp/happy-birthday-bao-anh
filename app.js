@@ -38,10 +38,7 @@
   // Lightbox elements
   const lightbox = document.getElementById("photo-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxTitle = document.getElementById("lightbox-title");
-  const lightboxNote = document.getElementById("lightbox-note");
   const lightboxCounter = document.getElementById("lightbox-counter");
-  const lightboxDate = document.getElementById("lightbox-date");
   const lightboxPrev = document.getElementById("lightbox-prev");
   const lightboxNext = document.getElementById("lightbox-next");
   const lightboxHeart = document.getElementById("lightbox-heart");
@@ -397,10 +394,9 @@
   const featuredPhoto = cfg.photos.find((p) => p.featured) || cfg.photos[0];
   const heroImg = document.getElementById("hero-photo-img");
   heroImg.src = featuredPhoto.src;
-  heroImg.alt = featuredPhoto.caption;
+  heroImg.alt = "Ảnh kỷ niệm Bảo Anh";
   heroImg.width = featuredPhoto.width;
   heroImg.height = featuredPhoto.height;
-  document.getElementById("hero-photo-caption").textContent = featuredPhoto.caption;
 
   heroPolaroidBtn.addEventListener("click", () => {
     const idx = filteredPhotos.findIndex((p) => p.id === featuredPhoto.id);
@@ -489,7 +485,7 @@
       btn.className = "polaroid-card reveal-init";
       btn.style.setProperty("--tilt", `${tilts[idx % tilts.length]}deg`);
       btn.style.setProperty("--tape-rot", `${idx % 2 === 0 ? -3 : 3}deg`);
-      btn.setAttribute("aria-label", `Xem ảnh: ${photo.caption}`);
+      btn.setAttribute("aria-label", `Xem ảnh kỷ niệm số ${idx + 1}`);
 
       const tape = document.createElement("span");
       tape.className = `washi-tape ${tapeStyles[idx % tapeStyles.length]}`;
@@ -500,7 +496,7 @@
 
       const img = document.createElement("img");
       img.src = photo.src;
-      img.alt = photo.caption;
+      img.alt = `Ảnh kỷ niệm Bảo Anh #${idx + 1}`;
       img.width = photo.width;
       img.height = photo.height;
       img.decoding = "async";
@@ -509,30 +505,17 @@
       }
       frame.appendChild(img);
 
-      const capArea = document.createElement("span");
-      capArea.className = "polaroid-caption-area";
-
-      const cap = document.createElement("span");
-      cap.className = "polaroid-caption";
-      cap.textContent = photo.caption;
-
-      const meta = document.createElement("span");
-      meta.className = "polaroid-meta";
-      const dateSpan = document.createElement("span");
-      dateSpan.textContent = photo.date;
+      const chin = document.createElement("span");
+      chin.className = "polaroid-chin";
       const heartSpan = document.createElement("span");
       heartSpan.className = "polaroid-heart-badge";
       heartSpan.dataset.heartFor = photo.id;
-      heartSpan.textContent = likedIds.has(photo.id) ? "♥" : "♡";
-
-      meta.appendChild(dateSpan);
-      meta.appendChild(heartSpan);
-      capArea.appendChild(cap);
-      capArea.appendChild(meta);
+      heartSpan.textContent = likedIds.has(photo.id) ? "♥" : "";
+      chin.appendChild(heartSpan);
 
       btn.appendChild(tape);
       btn.appendChild(frame);
-      btn.appendChild(capArea);
+      btn.appendChild(chin);
 
       btn.addEventListener("click", () => openLightbox(idx));
       polaroidGrid.appendChild(btn);
@@ -592,13 +575,10 @@
     const photo = filteredPhotos[currentLightboxIdx];
     if (!photo) return;
     lightboxImg.src = photo.src;
-    lightboxImg.alt = photo.caption;
+    lightboxImg.alt = `Ảnh kỷ niệm Bảo Anh #${currentLightboxIdx + 1}`;
     lightboxImg.width = photo.width;
     lightboxImg.height = photo.height;
-    lightboxTitle.textContent = photo.caption;
-    lightboxNote.textContent = photo.note;
     lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${filteredPhotos.length}`;
-    lightboxDate.textContent = photo.date;
 
     const liked = likedIds.has(photo.id);
     lightboxHeart.classList.toggle("is-liked", liked);
@@ -637,7 +617,7 @@
     localStorage.setItem("baoanh-likes", JSON.stringify([...likedIds]));
     syncLightboxContent();
     const badge = polaroidGrid.querySelector(`[data-heart-for="${photo.id}"]`);
-    if (badge) badge.textContent = likedIds.has(photo.id) ? "♥" : "♡";
+    if (badge) badge.textContent = likedIds.has(photo.id) ? "♥" : "";
   });
 
   // Keyboard navigation inside modal
