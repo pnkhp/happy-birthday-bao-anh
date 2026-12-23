@@ -18,16 +18,13 @@ window.BIRTHDAY_CONFIG = {
 
   // LỜI CHÚC SINH NHẬT — Bạn có thể sửa nội dung bên dưới bất cứ lúc nào!
   letter: {
-    salutation: "Gửi Bảo Anh thương yêu của anh,",
+    salutation: "",
     paragraphs: [
-      "Chúc mừng sinh nhật em — cô gái nhỏ sinh vào đêm Giáng Sinh 24/12 thật đặc biệt! Cảm ơn em vì đã xuất hiện và làm những ngày bình thường của anh trở nên ấm áp và rực rỡ hơn bao giờ hết.",
-      "Tuổi mới rồi, anh chúc Bảo Anh lúc nào cũng giữ được nụ cười thật tươi, luôn khỏe mạnh, bình yên, gặp thật nhiều điều may mắn và đạt được mọi ước mơ mà em ấp ủ.",
-      "Mỗi tấm ảnh ở đây đều là một kỷ niệm anh rất trân quý. Mong rằng những mùa Giáng Sinh và những năm tháng sắp tới, anh vẫn luôn được ở bên cạnh, cùng em đi ăn thật nhiều món ngon và chụp thêm thật nhiều khung hình đẹp hơn nữa.",
-      "(Anh để sẵn khoảng trống này để viết thêm thật nhiều lời yêu thương gửi riêng cho em nha ♥)"
+      "nhìn qa a"
     ],
-    closing: "Thương em nhiều lắm,",
-    signature: "Từ anh iu của Bảo Anh ♥",
-    dateStamp: "24 tháng 12 • Giáng Sinh An Lành & Sinh Nhật Vui Vẻ"
+    closing: "",
+    signature: "",
+    dateStamp: ""
   },
 
   // DANH SÁCH 19 ẢNH POLAROID

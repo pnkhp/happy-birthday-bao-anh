@@ -413,14 +413,28 @@
   });
 
   // Letter content
-  document.getElementById("letter-salutation").textContent = cfg.letter.salutation;
+  const salutationEl = document.getElementById("letter-salutation");
+  salutationEl.textContent = cfg.letter.salutation;
+  salutationEl.hidden = !cfg.letter.salutation;
+
   const letterBody = document.getElementById("letter-body");
   letterBody.innerHTML = "";
+  const isShortNote =
+    !cfg.letter.salutation &&
+    !cfg.letter.closing &&
+    !cfg.letter.signature &&
+    cfg.letter.paragraphs.length === 1;
+  letterPaper.classList.toggle("is-short-note", isShortNote);
+
   cfg.letter.paragraphs.forEach((text) => {
     const p = document.createElement("p");
     p.textContent = text;
     letterBody.appendChild(p);
   });
+
+  const signoffEl = letterPaper.querySelector(".letter-signoff");
+  const hasSignoff = Boolean(cfg.letter.closing || cfg.letter.signature || cfg.letter.dateStamp);
+  signoffEl.hidden = !hasSignoff;
   document.getElementById("letter-closing").textContent = cfg.letter.closing;
   document.getElementById("letter-signature").textContent = cfg.letter.signature;
   document.getElementById("letter-date-stamp").textContent = cfg.letter.dateStamp;
