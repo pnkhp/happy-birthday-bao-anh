@@ -16,12 +16,10 @@ window.BIRTHDAY_CONFIG = {
   // Để trống "" sẽ tự phát hộp nhạc Happy Birthday + Noel.
   customAudioUrl: "",
 
-  // LỜI CHÚC SINH NHẬT — Bạn có thể sửa nội dung bên dưới bất cứ lúc nào!
+  // LỜI CHÚC SINH NHẬT — Khi bấm mở thư sẽ tắt nhạc và tối đen toàn màn hình
   letter: {
     salutation: "",
-    paragraphs: [
-      "nhìn qa a"
-    ],
+    paragraphs: [],
     closing: "",
     signature: "",
     dateStamp: ""

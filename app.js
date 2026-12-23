@@ -435,13 +435,32 @@
   document.getElementById("letter-signature").textContent = cfg.letter.signature;
   document.getElementById("letter-date-stamp").textContent = cfg.letter.dateStamp;
 
+  const blackoutScreen = document.getElementById("blackout-screen");
+
   function revealLetter() {
-    envelopeClosedView.hidden = true;
-    letterPaper.hidden = false;
-    musicBox.playSparkleChime();
-    const r = letterPaper.getBoundingClientRect();
-    spawnSparkleBurst(r.left + r.width / 2, Math.max(120, r.top + 80), 28);
-    ensureSkyLoop();
+    // Stop music immediately and fade the entire screen to pure black
+    musicBox.stop();
+    syncMusicUI();
+
+    skyRunning = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    blackoutScreen.hidden = false;
+    requestAnimationFrame(() => {
+      blackoutScreen.classList.add("is-active");
+    });
+
+    // Best-effort tab close in case the browser/webview permits it
+    setTimeout(() => {
+      try {
+        window.close();
+      } catch {
+        // Blocked by browser security; pitch-black screen stays active
+      }
+    }, 700);
   }
 
   btnOpenLetter.addEventListener("click", revealLetter);
