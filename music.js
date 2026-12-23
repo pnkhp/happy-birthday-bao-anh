@@ -27,7 +27,17 @@ class ChristmasMusicBox {
     // [melodyNote, beats, optionalBassChordNote]
     this.tracks = [
       {
-        title: "We Wish You a Merry Christmas",
+        title: "Happy Birthday to You 🎂",
+        tempo: 112,
+        notes: [
+          ["G4", 0.75, "C3"], ["G4", 0.25], ["A4", 1, "C3"], ["G4", 1], ["C5", 1, "G3"], ["B4", 2, "G3"],
+          ["G4", 0.75, "G3"], ["G4", 0.25], ["A4", 1, "G3"], ["G4", 1], ["D5", 1, "C3"], ["C5", 2, "C3"],
+          ["G4", 0.75, "C3"], ["G4", 0.25], ["G5", 1, "C3"], ["E5", 1], ["C5", 1, "F3"], ["B4", 1, "F3"], ["A4", 2, "F3"],
+          ["F5", 0.75, "F3"], ["F5", 0.25], ["E5", 1, "C3"], ["C5", 1], ["D5", 1, "G3"], ["C5", 3, "C3"], ["rest", 1]
+        ]
+      },
+      {
+        title: "We Wish You a Merry Christmas 🎄",
         tempo: 132,
         notes: [
           ["D4", 1, "G3"],
