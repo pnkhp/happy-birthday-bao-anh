@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Bảo Anh ✦ 24.12.2007</title>
+  <meta name="description" content="Món quà sinh nhật đêm Giáng Sinh đặc biệt từ anh iu gửi tới Bảo Anh — 24/12/2007." />
+  <meta name="theme-color" content="#070b1a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Starry midnight sky + gentle Christmas snow canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-glow" aria-hidden="true"></div>
+
+  <!-- Floating top-right controls (Music + Motion pause for accessibility) -->
+  <header class="floating-controls" aria-label="Điều khiển nhạc và hiệu ứng">
+    <div class="control-pill music-pill">
+      <button type="button" id="btn-music-toggle" class="icon-btn" aria-label="Phát hoặc tắt nhạc Noel">
+        <span class="music-icon" aria-hidden="true">♪</span>
+        <span id="music-status-text" class="control-label">Nhạc Noel</span>
+      </button>
+      <button type="button" id="btn-next-track" class="icon-btn next-track-btn" title="Đổi bản nhạc Noel" aria-label="Đổi sang bản nhạc Noel tiếp theo">
+        ⏭
+      </button>
+    </div>
+
+    <button type="button" id="btn-sky-toggle" class="control-pill icon-btn" aria-label="Tạm dừng hiệu ứng bầu trời sao">
+      <span id="sky-icon" aria-hidden="true">✦</span>
+      <span id="sky-status-text" class="control-label">Tạm dừng sao</span>
+    </button>
+  </header>
+
+  <!-- ==================== ACT I: GIFT BOX STAGE ==================== -->
+  <section id="gift-stage" class="gift-stage" aria-label="Mở hộp quà sinh nhật">
+    <div class="gift-stage-inner">
+      <p class="date-ribbon">✦ 24 · 12 · 2007 ✦</p>
+      <h1 class="gift-heading">
+        Một món quà nhỏ cho <span class="gold-shimmer">Bảo Anh</span>
+      </h1>
+      <p class="gift-sub">Đêm Giáng Sinh lấp lánh — từ anh iu gửi riêng cho em</p>
+
+      <div class="gift-scene">
+        <div class="gift-halo" aria-hidden="true"></div>
+        <!-- Bursting mini polaroids & stars shown on open -->
+        <div class="gift-burst-layer" id="gift-burst-layer" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="btn-open-gift"
+          class="gift-box-btn"
+          aria-label="Chạm để mở hộp quà sinh nhật Bảo Anh"
+        >
+          <span class="gift-box" id="gift-box">
+            <!-- Lid -->
+            <span class="gift-lid">
+              <span class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </span>
+              <span class="lid-ribbon-v"></span>
+            </span>
+            <!-- Body -->
+            <span class="gift-body">
+              <span class="body-ribbon-v"></span>
+              <span class="body-ribbon-h"></span>
+              <span class="gift-tag">
+                <span class="tag-to">To: Bảo Anh ♥</span>
+                <span class="tag-from">From: Anh iu</span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">
+        <span class="sparkle-dot" aria-hidden="true">✨</span>
+        Chạm vào hộp quà để mở album kỷ niệm & bật nhạc Noel
+        <span class="sparkle-dot" aria-hidden="true">✨</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== ACT II: STARRY POLAROID ALBUM ==================== -->
+  <main id="album-stage" class="album-stage" hidden>
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="badge-pill">🎄 Merry Christmas Eve</span>
+            <span class="badge-pill badge-gold" id="hero-date-pill">✦ 24 · 12 · 2007</span>
+          </div>
+          <p class="hero-eyebrow">Happy Birthday</p>
+          <h1 class="hero-title">
+            <span id="recipient-name" class="gold-shimmer">Bảo Anh</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Món quà nhỏ lưu giữ những khoảnh khắc xinh đẹp nhất của em — từ anh iu gửi tới Bảo Anh.
+          </p>
+          <p class="now-playing-line" id="now-playing-line" aria-live="polite">
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            Đang phát: <strong id="track-title">We Wish You a Merry Christmas</strong>
+          </p>
+          <div class="hero-actions">
+            <a href="#polaroid-wall-section" class="btn-primary">
+              Xem 19 khoảnh khắc Polaroid ↓
+            </a>
+            <a href="#letter-section" class="btn-secondary">
+              Đọc thư từ anh iu ✉
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Polaroid (Couple Photo #01) -->
+        <div class="hero-polaroid-wrap">
+          <button
+            type="button"
+            class="polaroid-card hero-polaroid"
+            id="hero-polaroid-btn"
+            aria-label="Xem phóng to ảnh đôi mình"
+          >
+            <span class="washi-tape tape-gold" aria-hidden="true"></span>
+            <span class="polaroid-frame portrait">
+              <img
+                id="hero-photo-img"
+                src="photos/photo-01.jpg"
+                alt="Đôi mình bên nhau"
+                width="683"
+                height="1024"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </span>
+            <span class="polaroid-caption-area">
+              <span class="polaroid-caption" id="hero-photo-caption">Đôi mình bên nhau ♥</span>
+              <span class="polaroid-meta">24 · 12 · 2007</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polaroid Album Wall -->
+    <section id="polaroid-wall-section" class="wall-section" aria-labelledby="wall-heading">
+      <div class="section-header">
+        <p class="section-kicker">✦ Polaroid Starlight Album ✦</p>
+        <h2 id="wall-heading" class="section-title">19 Khoảnh Khắc Lấp Lánh Của Em</h2>
+        <p class="section-desc">
+          Chạm vào từng tấm Polaroid để xem trọn vẹn bức ảnh, đọc ghi chú nhỏ và thả tim nhé ♥
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Lọc ảnh theo chủ đề">
+          <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">
+            Tất cả (19)
+          </button>
+          <button type="button" class="filter-chip" data-filter="couple" role="tab" aria-selected="false">
+            Đôi mình ♥
+          </button>
+          <button type="button" class="filter-chip" data-filter="night" role="tab" aria-selected="false">
+            Đêm lấp lánh ✨
+          </button>
+          <button type="button" class="filter-chip" data-filter="trip" role="tab" aria-selected="false">
+            Chuyến đi &amp; Cừu 🌿
+          </button>
+          <button type="button" class="filter-chip" data-filter="daily" role="tab" aria-selected="false">
+            Xinh xắn hằng ngày 📸
+          </button>
+        </div>
+      </div>
+
+      <!-- Fairy string decoration -->
+      <div class="fairy-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- Interactive Birthday Cake & Make-a-Wish -->
+    <section id="wish-section" class="wish-section" aria-labelledby="wish-heading">
+      <div class="wish-card">
+        <p class="section-kicker">✦ Make a Christmas Eve Wish ✦</p>
+        <h2 id="wish-heading" class="section-title">Thổi Nến Sinh Nhật Nhé Bảo Anh</h2>
+        <p class="section-desc">
+          Nhắm mắt lại, ước một điều thật đẹp cho tuổi mới rồi bấm thổi nến nha!
+        </p>
+
+        <div class="cake-stage" id="cake-stage">
+          <div class="cake" aria-hidden="true">
+            <div class="candles">
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+              <div class="candle candle-tall">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+            </div>
+            <div class="cake-top-tier">
+              <div class="cake-drip"></div>
+              <span class="cake-label">24/12</span>
+            </div>
+            <div class="cake-base-tier">
+              <div class="cake-stars">✦ ✦ ✦</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p id="wish-message" class="wish-message" aria-live="polite">
+          Ngọn nến đang lung linh chờ điều ước của em... ✨
+        </p>
+
+        <div class="wish-actions">
+          <button type="button" id="btn-blow-candles" class="btn-primary">
+            🕯️ Thổi nến &amp; Ước một điều ước
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Letter Envelope -->
+    <section id="letter-section" class="letter-section" aria-labelledby="letter-heading">
+      <div class="letter-wrapper">
+        <p class="section-kicker">✦ A Letter Under The Stars ✦</p>
+        <h2 id="letter-heading" class="section-title">Lời Nhắn Từ Anh Iu</h2>
+
+        <div class="envelope-card" id="envelope-card">
+          <div class="envelope-closed-view" id="envelope-closed-view">
+            <div class="wax-seal-wrap">
+              <button type="button" id="btn-open-letter" class="wax-seal-btn" aria-label="Mở phong thư lời chúc từ anh iu">
+                <span class="wax-seal" aria-hidden="true">♥</span>
+              </button>
+            </div>
+            <p class="envelope-prompt">Phong thư nhỏ gửi riêng cho Bảo Anh ngày 24/12</p>
+            <button type="button" id="btn-open-letter-text" class="btn-secondary">
+              Mở thư đọc ngay ✉
+            </button>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" hidden>
+            <div class="letter-corner-star" aria-hidden="true">✦</div>
+            <p class="letter-salutation" id="letter-salutation"></p>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signoff">
+              <p id="letter-closing"></p>
+              <p class="letter-signature" id="letter-signature"></p>
+              <p class="letter-date-stamp" id="letter-date-stamp"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-stars" aria-hidden="true">✦ · ✧ · ✦</p>
+      <p class="footer-title">Happy Birthday Bảo Anh • 24 · 12 · 2007</p>
+      <p class="footer-sub">Làm bằng tất cả yêu thương từ anh iu — Đêm Giáng Sinh lấp lánh sao trời ♥</p>
+      <button type="button" id="btn-replay-gift" class="btn-ghost">
+        🎁 Đóng hộp quà &amp; mở lại từ đầu
+      </button>
+    </footer>
+  </main>
+
+  <!-- ==================== NATIVE MODAL LIGHTBOX DIALOG ==================== -->
+  <!-- Native <dialog> with light-dismiss (closedby="any") + Safari fallback in app.js -->
+  <dialog id="photo-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 19</span>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" autofocus aria-label="Đóng ảnh phóng to">✕</button>
+        </form>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav prev" aria-label="Ảnh trước">‹</button>
+
+        <figure class="lightbox-polaroid">
+          <div class="lightbox-img-wrap">
+            <img id="lightbox-img" src="" alt="" />
+          </div>
+          <figcaption class="lightbox-figcaption">
+            <h1 id="lightbox-title" class="lightbox-caption"></h1>
+            <p id="lightbox-note" class="lightbox-note"></p>
+          </figcaption>
+        </figure>
+
+        <button type="button" id="lightbox-next" class="lightbox-nav next" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+
+      <div class="lightbox-footer">
+        <span id="lightbox-date" class="lightbox-date"></span>
+        <button type="button" id="lightbox-heart" class="heart-btn" aria-label="Thả tim cho bức ảnh này">
+          <span class="heart-icon" aria-hidden="true">♥</span>
+          <span id="heart-label">Thả tim</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
